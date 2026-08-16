@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dipa × Oishi — A Little Filmy Story</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Caveat:wght@400;500;600;700&family=Patrick+Hand&display=swap');
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;overflow-x:hidden}
+body{font-family:"Kalam",cursive;color:#fff;background:#031047}
+body:before{content:"";position:fixed;inset:-15%;z-index:-4;background:
+radial-gradient(ellipse at 73% 29%,#2f67c9 0%,#183b8c 20%,transparent 47%),
+radial-gradient(ellipse at 24% 68%,#143b9b 0%,#071b61 25%,transparent 52%),
+radial-gradient(ellipse at 58% 74%,#1e4fa7 0%,transparent 30%),
+linear-gradient(135deg,#01051e 0%,#061347 35%,#0c2d79 62%,#173f92 82%,#030a31 100%);
+animation:sky 16s ease-in-out infinite alternate}
+@keyframes sky{to{transform:scale(1.08) rotate(1deg);filter:saturate(1.3)}}
+body:after{content:"";position:fixed;inset:-20%;z-index:-3;opacity:.34;background:
+radial-gradient(ellipse at 30% 25%,transparent 0 18%,#2c62bf18 19% 22%,transparent 23%),
+radial-gradient(ellipse at 68% 56%,transparent 0 20%,#4c82d61a 21% 24%,transparent 25%),
+radial-gradient(ellipse at 40% 78%,transparent 0 16%,#ffd66b10 17% 19%,transparent 20%),
+radial-gradient(circle at 20% 30%,#6aa5ff 0 1px,transparent 2px),radial-gradient(circle at 20% 30%,#6aa5ff 0 1px,transparent 2px),radial-gradient(circle at 75% 25%,#ffd96d 0 1px,transparent 2px),radial-gradient(circle at 40% 80%,#fff 0 1px,transparent 2px);background-size:37px 41px,53px 47px,71px 59px,100% 100%,100% 100%,100% 100%;
+animation:drift 18s linear infinite}
+@keyframes drift{to{background-position:100px -80px,-70px 90px,80px 60px}}
+canvas{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.wrap{width:min(1040px,92vw);margin:auto}.screen{min-height:100svh;display:none;align-items:center;justify-content:center;padding:55px 0}.screen.active{display:flex;animation:enter .9s cubic-bezier(.2,.8,.2,1)}
+@keyframes enter{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:none}}
+.card{background:linear-gradient(145deg,rgba(10,29,86,.62),rgba(2,8,38,.57));border:1px solid rgba(255,225,139,.28);border-radius:32px;box-shadow:0 30px 100px #0009,0 0 60px #2c70ff22;backdrop-filter:blur(16px);padding:40px}
+.center{text-align:center}.eyebrow{font-family:"Patrick Hand",cursive;font-weight:700;text-transform:uppercase;letter-spacing:.35em;font-size:11px;color:#ffd970}.title{font-family:"Kalam",cursive;font-weight:700;letter-spacing:.035em;font-size:clamp(68px,12vw,145px);line-height:.82;margin:18px 0;color:#fff6d1;text-shadow:0 5px 35px #0009,0 0 30px #ffd97020}.sub{font-family:"Kalam",cursive;font-size:clamp(22px,3.2vw,32px);color:#e7ecff}.btn{font-family:"Kalam",cursive;font-weight:700;border:1px solid #ffe09288;background:linear-gradient(135deg,#ffe18b22,#4b8eff20);color:#fff8dc;padding:15px 25px;border-radius:999px;cursor:pointer;font-weight:700;transition:.3s;box-shadow:0 10px 35px #0005}.btn:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 0 30px #ffd97044}.next{display:flex;justify-content:center;margin-top:30px}
+.mini-moon{position:fixed;z-index:-1;color:#ffe18a;text-shadow:0 0 22px #ffd66b;font-size:34px;opacity:.8}.m1{left:8vw;top:17vh;transform:rotate(-18deg)}.m2{right:23vw;bottom:14vh;font-size:25px}.sparkle{position:fixed;z-index:-1;color:#ffe6a2;text-shadow:0 0 18px #ffd66b;font-size:28px;animation:float 4s ease-in-out infinite}.s1{left:14%;top:58%}.s2{right:13%;top:45%;animation-delay:1s}.s3{left:49%;top:12%;animation-delay:2s}@keyframes float{50%{transform:translateY(-10px) scale(1.15);opacity:.5}}
+.moon{position:fixed;right:9vw;top:8vh;width:86px;height:86px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#fff6c7,#ffd86d 70%);box-shadow:0 0 25px #ffe99b,0 0 80px #ffe07b66;z-index:-1}.moon:after{content:"";position:absolute;right:-14px;top:-7px;width:88px;height:88px;border-radius:50%;background:#10265e}
+.credits{display:grid;grid-template-columns:1fr 1fr;gap:20px}.credit{padding:25px;border-radius:24px;background:#ffffff08;border:1px solid #ffffff16}.credit h2{font-family:"Kalam",cursive;font-size:38px;color:#ffd970;margin:8px 0}.tiny{font-family:"Kalam",cursive;color:#b8c6eb;font-size:13px}
+.memories{display:grid;gap:15px;margin-top:25px}.memory{padding:22px;border-radius:22px;background:linear-gradient(115deg,#ffffff10,#2d65c51a,#ffd97009);border:1px solid #ffffff18;box-shadow:0 14px 45px #0004;transition:.3s}.memory:hover{transform:translateY(-4px) rotate(-.3deg);box-shadow:0 0 32px #ffd97020,0 18px 50px #0006}.memory b{color:#ffd970;font-family:"Kalam",cursive;font-size:28px;letter-spacing:.06em}.memory p{margin:8px 0;font-family:"Kalam",cursive;font-size:24px}
+.bad{font-family:"Kalam",cursive;font-size:clamp(75px,13vw,150px);color:#ff9da9;text-shadow:0 0 35px #ff6e7b55}.story{font-family:"Kalam",cursive;font-size:25px;line-height:1.35}.page{background:linear-gradient(145deg,#fff7df,#e9dcb8);color:#1d2854;padding:36px;border-radius:10px;box-shadow:0 30px 90px #0009;max-width:820px;margin:auto}.page h2{font-family:"Kalam",cursive;font-size:48px;letter-spacing:.06em;margin:0 0 15px}.letter{font-family:"Kalam",cursive;font-size:24px;line-height:1.38}.ps{font-family:"Kalam",cursive;font-size:27px;color:#26346b;margin-top:25px}
+.script{font-family:"Kalam",cursive;font-size:28px;line-height:1.45}.stamp{display:inline-block;color:#ff7381;border:4px solid #ff7381;padding:8px 15px;font-family:"Kalam",cursive;font-size:30px;transform:rotate(-4deg)}
+.meter{height:25px;background:#02082c;border:1px solid #ffffff18;border-radius:99px;overflow:hidden;margin:25px 0}.fill{height:100%;width:100%;background:linear-gradient(90deg,#ff6676,#ffd970);transition:1.2s}.mood{font-family:"Kalam",cursive;font-size:39px;color:#ffd970}.question{font-family:"Kalam",cursive;font-weight:700;font-size:clamp(38px,7vw,78px);line-height:.98;color:#fff5d0;text-shadow:0 5px 25px #0008}.choices{display:flex;justify-content:center;gap:20px;position:relative;min-height:75px;margin-top:32px}.choice{min-width:140px}.final{font-family:"Kalam",cursive;font-size:clamp(90px,16vw,180px);color:#ffd970;text-shadow:0 0 35px #ffd97066}.finalsub{font-family:"Kalam",cursive;font-size:clamp(30px,5vw,55px);color:#fff5d0}
+@media(max-width:700px){.card{padding:25px}.credits{grid-template-columns:1fr}.moon{width:60px;height:60px}.moon:after{width:62px;height:62px}}
+
+body .starry-swirl{position:fixed;inset:-10%;z-index:-3;pointer-events:none;opacity:.55;
+background:
+radial-gradient(ellipse 42% 11% at 40% 30%,transparent 40%,#5c8cff33 44%,transparent 52%),
+radial-gradient(ellipse 48% 13% at 60% 44%,transparent 40%,#8eb4ff25 44%,transparent 51%),
+radial-gradient(ellipse 45% 10% at 35% 63%,transparent 40%,#396eea35 44%,transparent 52%),
+radial-gradient(ellipse 35% 9% at 72% 70%,transparent 40%,#ffd86d22 44%,transparent 52%);
+filter:blur(2px);animation:swirl 20s ease-in-out infinite alternate}
+@keyframes swirl{to{transform:rotate(-3deg) scale(1.08);opacity:.78}}
+
+.tiny-moon{position:fixed;z-index:-1;color:#ffe18a;font-size:24px;text-shadow:0 0 18px #ffd86d;opacity:.7;animation:floatMoon 7s ease-in-out infinite}
+.m1{left:12%;top:19%}.m2{left:82%;top:61%;animation-delay:2s}.m3{left:20%;top:82%;animation-delay:4s}
+@keyframes floatMoon{50%{transform:translateY(-15px) rotate(8deg);opacity:1}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div class="moon"></div>
+<div class="mini-moon m1">☾</div><div class="mini-moon m2">◐</div>
+<div class="sparkle s1">✦</div><div class="sparkle s2">✧</div><div class="sparkle s3">✦</div>
+
+<section class="screen active" id="p1"><div class="wrap center">
+<div class="eyebrow">A little filmy story</div>
+<div class="title">WELCOME TO<br>ANOTHER<br>CHATPATA<br>DRAMA</div>
+<div class="sub">No spoilers. Just press play.</div>
+<div class="next"><button class="btn" onclick="go(2)">▶ LET'S BEGIN</button></div>
+</div></section>
+
+<section class="screen" id="p2"><div class="card center">
+<div class="eyebrow">The cast</div><div class="title" style="font-size:85px">THE TWO<br>MAIN CHARACTERS</div>
+<div class="credits">
+<div class="credit"><div class="eyebrow">Dipa</div><h2>THE ONE WHO FEELS EVERYTHING</h2><div class="tiny">introvert · feelings department: fully operational</div></div>
+<div class="credit"><div class="eyebrow">Oishi</div><h2>THE ONE WHO OVERTHINKS EVERYTHING</h2><div class="tiny">extrovert · brain never on airplane mode</div></div>
+</div>
+<div class="story" style="margin-top:28px">Somewhere between one introvert and one extrovert…<br><b>this friendship happened.</b></div>
+<div class="next"><button class="btn" onclick="go(4)">ROLL THE STORY →</button></div>
+</div></section>
+
+<section class="screen" id="p4"><div class="card">
+<div class="center"><div class="eyebrow">Part 04 · Five little memories</div><div class="title" style="font-size:82px">THE MEMORY SKY</div><div class="sub">Five stars. Five tiny pieces of us.</div></div>
+<div class="memories">
+<div class="memory"><b>✦ ⭐ STAR 01 · THE BEGINNING</b><p>You opened your first Instagram account to communicate with me.</p><div class="tiny">Best memory.</div></div>
+<div class="memory"><b>✧ ⭐ STAR 02 · ROASTING DEPARTMENT</b><p>Roasting started. Common sense left the chat. 😂</p></div>
+<div class="memory"><b>✦ ⭐ STAR 03 · THE CRUSH FILE</b><p>That gigantic crush list… and Dipa: *sees the list* …bhai amar matha ghurtese 😵‍💫😂</p></div>
+<div class="memory"><b>✧ ⭐ STAR 04 · FOODIE MODE</b><p>Duto foodie bondhu + onek khabar = priorities perfectly sorted. 🍕🍜🍔</p></div>
+<div class="memory"><b>✦ ⭐ STAR 05 · KHUNSHUTI</b><p>Ektu khunshuti, ektu jhogra… tarpor duijon-i abar normal. 😤😂</p></div>
+</div>
+<div class="next"><button class="btn" onclick="go(5)">AND THEN… →</button></div>
+</div></section>
+
+<section class="screen" id="p5"><div class="card center">
+<div class="eyebrow">Part 05 · The bad scene</div><div class="bad">WE FOUGHT.</div>
+<div class="story">Not because we stopped caring.<br>Because somewhere between the misunderstanding and the anger…<br>we stopped trying to understand each other.</div>
+<div style="text-align:left;margin-top:28px" class="script">
+<p><b>WHAT REALLY HAPPENED</b></p>
+<p>We both had our own side of the story. We both thought we were the one being hurt. And maybe that's where we went wrong.</p>
+<p>We started listening to reply… instead of listening to understand.</p>
+<p>We both put our own feelings first.</p><h2>And we both made mistakes.</h2>
+<p><b>THE PART THAT HURT</b></p><p>You misunderstood me, and that hurt more than I knew how to say.</p>
+<p>But I know I wasn't exactly innocent either. You had your reasons. I had mine.</p>
+<p>And somewhere in between… we lost each other in a fight that neither of us really wanted.</p>
+</div>
+<div style="margin-top:25px"><span class="stamp">WRONG STORY</span><p class="story">“Because I don't want to win this.”<br><b>“I want my friend back.”</b></p></div>
+<div class="next"><button class="btn" onclick="go(6)">TURN THE PAGE →</button></div>
+</div></section>
+
+<section class="screen" id="p6"><div class="card center">
+<div class="eyebrow">Part 06 · I should say this</div>
+<div class="title" style="font-size:76px">I SHOULD<br>SAY THIS.</div>
+<div class="script">
+<p>I know we both messed up.</p>
+<p>We both got so caught up in our own side of things that we forgot to stop and actually understand each other.</p>
+<p>You misunderstood me, and honestly… that hurt.</p>
+<p>But I know I wasn't completely right either. I had my mistakes. You had yours.</p>
+<p>And I don't want to sit here counting whose mistake was bigger.</p>
+<p>I just know that this friendship matters to me way too much.</p>
+<p>After the fight, I realised something really simple:</p>
+<p><b>I still love you. I still miss you. And I don't want one misunderstanding to become the ending of our story.</b></p>
+<p>So yeah… this is me finally saying it.</p>
+<p><b>I'm sorry for my part in all of it.</b></p>
+<p style="font-family:'Kalam',cursive;font-size:31px"><b>Dipa loves Oishi so muchhh...</b><br>
+Paglami na kore dui hari roshogolla khai chol😭😭..</p>
+</div>
+<div class="next"><button class="btn" onclick="go(61)">NEXT PAGE →</button></div>
+</div></section>
+
+<section class="screen" id="p61"><div class="card center">
+<div class="eyebrow">Part 06½ · Okay, enough talking.</div>
+<div class="title" style="font-size:90px;color:#ffe58d">SORRY.</div>
+<div id="sorryWall" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:25px 0"></div>
+<div class="script">Sorry for the misunderstanding.<br>Sorry for the anger.<br>Sorry for not trying hard enough to understand you.<br>Sorry for my part in the mess. 🥹</div>
+<div class="next"><button class="btn" onclick="go(7)">OKAY. NOW LET'S FIX THE SCRIPT →</button></div>
+</div></section>
+
+<section class="screen" id="p6"><div class="page">
+<div class="eyebrow" style="color:#9a7024">Part 06</div><h2>THINGS I SHOULD HAVE SAID</h2>
+<div class="letter">
+<p>I know we both messed up. We both got caught up in our own side of things, and somewhere in the middle of all that anger and misunderstanding, we stopped trying to really understand each other.</p>
+<p>You misunderstood me, and that hurt more than I knew how to say. But I know I wasn't exactly innocent either. I had my own mistakes, and I know you had yours.</p>
+<p>I don't want to keep a scorecard of who was more wrong. I just know that this friendship means way too much to me to let one bad chapter decide the whole story.</p>
+<p>After everything, I realised how much I still care about you—and how much I miss the normal, stupid, everyday version of us.</p>
+<p>So… I'm sorry. For my part in all of it.</p>
+</div>
+<div class="ps" style="font-family:'Kalam',cursive;font-size:30px;line-height:1.35">
+<b>Dipa loves Oishi so muchhh...</b><br>
+Paglami na kore dui hari roshogolla khai chol😭😭..
+</div>
+<div class="next"><button class="btn" onclick="go(7)">OKAY, NEXT SCENE →</button></div>
+</div></section>
+
+<section class="screen" id="p7"><div class="card center">
+<div class="eyebrow">Part 07 · Screenplay</div><div class="title" style="font-size:78px">THE SCENE<br>WE SHOULDN'T<br>HAVE WRITTEN</div>
+<div class="script">
+<p>Friend A: “I'm hurt.”</p><p>Friend B: “I'm hurt too.”</p><p>Both refuse to understand each other.</p>
+</div><div class="stamp">CUT</div>
+<hr style="border:0;border-top:1px solid #ffffff18;margin:28px 0">
+<div class="script"><p>Friend A: “But you misunderstood me.”</p><p>Friend B: “And you didn't try to understand me either.”</p></div>
+<div class="stamp">CUT. CUT. CUT.</div>
+<div style="margin-top:35px"><div class="eyebrow">NEW SCRIPT</div><div class="title" style="font-size:70px">SCENE 28<br><span style="color:#ffd970">THE FIX</span></div><span class="stamp">DELETED</span></div>
+<div class="next"><button class="btn" onclick="go(8)">NEXT SCENE →</button></div>
+</div></section>
+
+<section class="screen" id="p8"><div class="card center">
+<div class="eyebrow">Part 08 · Oishi mood test</div>
+<div class="title" style="font-size:76px">OISHI'S<br>MOOD TEST</div>
+<div class="script">Scientific results may be questionable.<br>But the friendship is very real. 😭</div>
+<div style="margin:28px auto;max-width:650px">
+<div class="mood" id="mood">CURRENT MOOD: 😡 100% MAD</div>
+<div class="meter"><div class="fill" id="fill"></div></div>
+<div class="tiny" id="meterText">Still mad. Understandable.</div>
+</div>
+<div class="next"><button class="btn" id="angerBtn" onclick="lower()">RUN THE TEST AGAIN →</button></div>
+<div id="done" style="display:none;margin-top:25px">
+<div class="mood">FINAL RESULT: 🥹 3% MAD</div>
+<div class="script">Okay… we're getting somewhere.</div>
+<div class="next"><button class="btn" onclick="go(9)">ONE LAST QUESTION →</button></div>
+</div>
+</div></section>
+
+<section class="screen" id="p9"><div class="card center">
+<div class="eyebrow">Final scene</div><div class="question">AMAR SATHE<br>DUI HARI<br>ROSHOGOLLA KHABI? 😭</div>
+<div class="choices"><button class="btn choice" onclick="yes()">HAAN 🥹</button><button class="btn choice" id="no" onclick="nope()">NA 😤</button></div>
+<div id="hint" class="tiny" style="margin-top:18px"></div>
+</div></section>
+
+<section class="screen" id="end"><div class="wrap center">
+<div class="eyebrow">And… cut.</div><div class="final">YAAYYY 😭🫶</div>
+<div class="finalsub" style="font-family:'Kalam',cursive">Two body one soul..hahaha</div>
+<div class="sub" style="margin-top:20px">Now come on.<br><b>Two hari roshogolla.</b> 🍬</div>
+<div style="font-family:'Bebas Neue';font-size:35px;letter-spacing:.1em;margin-top:38px;color:#ffd970">THE END.</div>
+</div></section>
+
+<script>
+const sorryWords=['SORRY','sorry 😭','so so sorry','okay fine… SORRY','sorry, Oishi 🥹','SORRYYYY','I MESSED UP','sorry for real','okay?? SORRY 😭','my bad','SORRY x100','come back pls 😭','sorry sorry sorry'];
+const wall=document.getElementById('sorryWall');
+if(wall){sorryWords.forEach((w,i)=>{const d=document.createElement('div');d.textContent=w;d.style.cssText=`font-family:'Kalam',cursive;font-weight:800;color:${i%3===0?'#ffe08a':i%3===1?'#fff4d0':'#b9d3ff'};font-size:${16+Math.random()*20}px;transform:rotate(${Math.random()*12-6}deg);text-shadow:0 0 14px #ffd97066;padding:10px`;wall.appendChild(d)})}
+const all=[...document.querySelectorAll('.screen')];
+function go(n){all.forEach(x=>x.classList.remove('active'));document.getElementById(n===10?'end':'p'+n).classList.add('active');scrollTo(0,0)}
+const c=document.getElementById('sky'),ctx=c.getContext('2d');let W,H,stars=[];
+function size(){W=c.width=innerWidth*devicePixelRatio;H=c.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);stars=Array.from({length:420},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:.4+Math.random()*2,a:.2+Math.random()*.8,s:Math.random()*2}))}size();addEventListener('resize',size);
+function draw(t){ctx.clearRect(0,0,innerWidth,innerHeight);stars.forEach((s,i)=>{let a=s.a*(.55+.45*Math.sin(t*.001*s.s+i));ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);const palettes=['255,222,139','196,222,255','255,245,190','145,190,255','255,205,105'];
+ctx.fillStyle=`rgba(${palettes[i%palettes.length]},${a})`;ctx.shadowBlur=11;ctx.shadowColor=i%5===0?'#8eb8ff':'#ffd86d';ctx.fill()});requestAnimationFrame(draw)}requestAnimationFrame(draw);
+let stage=0;function lower(){stage++;let a=[75,50,30,10,3][Math.min(stage-1,4)];document.getElementById('fill').style.width=a+'%';let m=[['THE FIGHT 😤','The fight.'],['ROASTING 😭','The roasting.'],['THE MEMORIES 🥹','The memories.'],['THE GOOD DAYS ✨','The good days.'],['ANGER: 3% 😭','The fact that we are still here.']][Math.min(stage-1,4)];document.getElementById('mood').textContent=m[0];document.getElementById('meterText').textContent=m[1];if(stage>=5){document.getElementById('angerBtn').style.display='none';document.getElementById('done').style.display='block'}}
+let n=0;function nope(){n++;let b=document.getElementById('no'),h=document.getElementById('hint');h.textContent=['Oishi pls 😭','Roshogolla already waiting.','Eto rag kore ki hobe? 😭','Nice try.','NA OPTION TEMPORARILY UNAVAILABLE.'][Math.min(n-1,4)];if(n<5)b.style.transform=`translate(${Math.random()*180-90}px,${Math.random()*90-45}px)`;else b.style.transform='translate(180px,-60px) scale(.8)'}
+function yes(){go(10);for(let i=0;i<80;i++){let e=document.createElement('b');e.textContent=['✦','★','✧','·'][i%4];e.style.cssText=`position:fixed;left:${50+(Math.random()*40-20)}%;top:${55+(Math.random()*20-10)}%;z-index:20;color:#ffd970;font-size:${10+Math.random()*28}px;pointer-events:none`;document.body.appendChild(e);e.animate([{transform:'scale(.2)',opacity:1},{transform:`translate(${(Math.random()-.5)*600}px,${-100-Math.random()*500}px) rotate(${Math.random()*400}deg)`,opacity:0}],{duration:1300+Math.random()*900}).onfinish=()=>e.remove()}}
+</script>
+<div class="tiny-moon m1">☾</div><div class="tiny-moon m2">☽</div><div class="tiny-moon m3">☾</div></body></html>
